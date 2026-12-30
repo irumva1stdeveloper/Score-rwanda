@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="rw">
 <head>
@@ -14,16 +15,12 @@ nav{display:flex;justify-content:center;gap:10px;padding:12px;background:#101a2e
 nav a{color:#fff;text-decoration:none;background:#1b2a47;padding:9px 16px;border-radius:20px}
 nav a.active{background:#00c853;color:#000;font-weight:bold}
 .container{max-width:800px;margin:auto;padding:16px}
-h2{margin:22px 0 12px}
+h2{margin:24px 0 12px}
 .card{background:#16233d;border-radius:14px;padding:16px;margin-bottom:12px}
-.live{color:#ff3b30;font-weight:bold}
-.match{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
-.score{font-size:24px;font-weight:bold;color:#00c853}
+.match{display:flex;justify-content:space-between;align-items:center;text-align:center}
+.score{color:#00c853;font-size:20px;font-weight:bold}
+.live{color:#ff3b30;font-weight:bold;font-size:13px;margin-bottom:10px}
 .small{color:#9fb0cc;font-size:13px;margin-top:8px}
-table{width:100%;border-collapse:collapse;background:#16233d}
-th,td{padding:12px;text-align:left}
-th{background:#00c853;color:#000}
-.btn{display:block;text-align:center;background:#00c853;color:#000;font-weight:bold;padding:14px;border-radius:12px;text-decoration:none;margin-top:14px}
 footer{text-align:center;color:#9fb0cc;padding:28px}
 </style>
 </head>
@@ -33,33 +30,45 @@ footer{text-align:center;color:#9fb0cc;padding:28px}
 <a class="active" href="index.html">Home</a>
 <a href="fixtures.html">Fixtures</a>
 <a href="table.html">Table</a>
-<a href="music.html">Indirimbo 🎵</a>
 </nav>
 <div class="container">
 <h2>🔴 Live Now</h2>
-<div class="card">
-<div class="live">● LIVE 67'</div>
-<div class="match"><b>APR FC</b><span class="score">2 - 1</span><b>Rayon Sports</b></div>
-<p class="small">Rwanda Premier League • Amahoro Stadium</p>
-</div>
-<div class="card">
-<div class="live">● LIVE 34'</div>
-<div class="match"><b>Police FC</b><span class="score">0 - 0</span><b>Kiyovu Sports</b></div>
-<p class="small">Rwanda Premier League • Kigali Pele Stadium</p>
-</div>
-<h2>📅 Upcoming Fixtures</h2>
-<div class="card">
-<div class="match"><b>Mukura VS</b><span>VS</span><b>Gasogi United</b></div>
-<p class="small">Ejo • 15:00 • Huye Stadium</p>
-</div>
-<h2>🏆 Table</h2>
-<table>
-<tr><th>#</th><th>Team</th><th>P</th><th>Pts</th></tr>
-<tr><td>1</td><td>APR FC</td><td>15</td><td><b>35</b></td></tr>
-<tr><td>2</td><td>Rayon Sports</td><td>15</td><td><b>33</b></td></tr>
-<tr><td>3</td><td>Police FC</td><td>15</td><td><b>28</b></td></tr>
-</table>
-<a class="btn" href="table.html">Reba Table Yose</a>
+<div class="card"><p class="live">● LIVE 67'</p><div class="match"><b>APR FC</b><span class="score">2 - 1</span><b>Rayon Sports</b></div><p class="small">Rwanda Premier League</p></div>
+<h2>🇷🇼 Rwanda Premier League</h2>
+<div class="card"><div class="match"><b>Mukura VS</b><span class="score">VS</span><b>Gasogi United</b></div><p class="small">Ejo • 15:00</p></div>
+<div class="card"><div class="match"><b>Police FC</b><span class="score">VS</span><b>Kiyovu Sports</b></div><p class="small">Ejo • 18:00</p></div>
+<h2>🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier League</h2>
+<div class="card"><div class="match"><b>Arsenal</b><span class="score">VS</span><b>Man City</b></div><p class="small">Ku wa Gatandatu • 18:30</p></div>
+<div class="card"><div class="match"><b>Liverpool</b><span class="score">VS</span><b>Chelsea</b></div><p class="small">Ku Cyumweru • 17:30</p></div>
+<div class="card"><div class="match"><b>Man United</b><span class="score">VS</span><b>Tottenham</b></div><p class="small">Ku Cyumweru • 20:00</p></div>
+<h2>🇪🇸 LaLiga</h2>
+<div class="card"><div class="match"><b>Real Madrid</b><span class="score">VS</span><b>Barcelona</b></div><p class="small">Ku wa Gatandatu • 21:00</p></div>
+<div class="card"><div class="match"><b>Atletico Madrid</b><span class="score">VS</span><b>Sevilla</b></div><p class="small">Ku Cyumweru • 18:15</p></div>
+<h2>🇮🇹 Serie A</h2>
+<div class="card"><div class="match"><b>Inter Milan</b><span class="score">VS</span><b>AC Milan</b></div><p class="small">Ku Cyumweru • 20:45</p></div>
+<div class="card"><div class="match"><b>Juventus</b><span class="score">VS</span><b>Napoli</b></div><p class="small">Ku wa Gatandatu • 20:45</p></div>
+<h2>🇩🇪 Bundesliga</h2>
+<div class="card"><div class="match"><b>Bayern Munich</b><span class="score">VS</span><b>Dortmund</b></div><p class="small">Ku wa Gatandatu • 18:30</p></div>
+<div class="card"><div class="match"><b>Leverkusen</b><span class="score">VS</span><b>RB Leipzig</b></div><p class="small">Ku Cyumweru • 17:30</p></div>
+<h2>🇫🇷 Ligue 1</h2>
+<div class="card"><div class="match"><b>PSG</b><span class="score">VS</span><b>Marseille</b></div><p class="small">Ku Cyumweru • 20:45</p></div>
+<div class="card"><div class="match"><b>Monaco</b><span class="score">VS</span><b>Lyon</b></div><p class="small">Ku wa Gatandatu • 21:00</p></div>
+<h2>🏆 Champions League</h2>
+<div class="card"><div class="match"><b>Real Madrid</b><span class="score">VS</span><b>Man City</b></div><p class="small">Ku wa Kabiri • 21:00</p></div>
+<div class="card"><div class="match"><b>Bayern Munich</b><span class="score">VS</span><b>Arsenal</b></div><p class="small">Ku wa Gatatu • 21:00</p></div>
+<h2>🟠 Europa League</h2>
+<div class="card"><div class="match"><b>Man United</b><span class="score">VS</span><b>Roma</b></div><p class="small">Ku wa Kane • 21:00</p></div>
+<div class="card"><div class="match"><b>Tottenham</b><span class="score">VS</span><b>Porto</b></div><p class="small">Ku wa Kane • 18:45</p></div>
+<h2>🇳🇱 Eredivisie</h2>
+<div class="card"><div class="match"><b>Ajax</b><span class="score">VS</span><b>PSV</b></div><p class="small">Ku Cyumweru • 16:45</p></div>
+<h2>🇵🇹 Primeira Liga</h2>
+<div class="card"><div class="match"><b>Benfica</b><span class="score">VS</span><b>Porto</b></div><p class="small">Ku Cyumweru • 21:30</p></div>
+<h2>🇸🇦 Saudi Pro League</h2>
+<div class="card"><div class="match"><b>Al Nassr</b><span class="score">VS</span><b>Al Hilal</b></div><p class="small">Ku wa Gatanu • 20:00</p></div>
+<h2>🇺🇸 MLS</h2>
+<div class="card"><div class="match"><b>Inter Miami</b><span class="score">VS</span><b>LA Galaxy</b></div><p class="small">Ku Cyumweru • 02:30</p></div>
+<h2>🌍 AFCON / Africa</h2>
+<div class="card"><div class="match"><b>Rwanda 🇷🇼</b><span class="score">VS</span><b>Nigeria 🇳🇬</b></div><p class="small">Amavubi • 18:00</p></div>
 </div>
 <footer>© 2026 SCORE RWANDA 🇷🇼</footer>
 </body>

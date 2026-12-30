@@ -17,10 +17,11 @@ nav a.active{background:#00c853;color:#000;font-weight:bold}
 .container{max-width:800px;margin:auto;padding:16px}
 h2{margin:24px 0 12px}
 .card{background:#16233d;border-radius:14px;padding:16px;margin-bottom:12px}
-.match{display:flex;justify-content:space-between;align-items:center;text-align:center}
-.score{color:#00c853;font-size:20px;font-weight:bold}
+.match{display:flex;justify-content:space-between;align-items:center;text-align:center;gap:10px}
+.match b{flex:1}
+.score{color:#00c853;font-size:20px;font-weight:bold;min-width:70px}
 .live{color:#ff3b30;font-weight:bold;font-size:13px;margin-bottom:10px}
-.small{color:#9fb0cc;font-size:13px;margin-top:8px}
+.small{color:#9fb0cc;font-size:13px;margin-top:8px;text-align:center}
 footer{text-align:center;color:#9fb0cc;padding:28px}
 </style>
 </head>
@@ -32,44 +33,30 @@ footer{text-align:center;color:#9fb0cc;padding:28px}
 <a href="table.html">Table</a>
 </nav>
 <div class="container">
-<h2>🔴 Live Now</h2>
-<div class="card"><p class="live">● LIVE 67'</p><div class="match"><b>APR FC</b><span class="score">2 - 1</span><b>Rayon Sports</b></div><p class="small">Rwanda Premier League</p></div>
-<h2>🇷🇼 Rwanda Premier League</h2>
-<div class="card"><div class="match"><b>Mukura VS</b><span class="score">VS</span><b>Gasogi United</b></div><p class="small">Ejo • 15:00</p></div>
-<div class="card"><div class="match"><b>Police FC</b><span class="score">VS</span><b>Kiyovu Sports</b></div><p class="small">Ejo • 18:00</p></div>
-<h2>🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier League</h2>
-<div class="card"><div class="match"><b>Arsenal</b><span class="score">VS</span><b>Man City</b></div><p class="small">Ku wa Gatandatu • 18:30</p></div>
-<div class="card"><div class="match"><b>Liverpool</b><span class="score">VS</span><b>Chelsea</b></div><p class="small">Ku Cyumweru • 17:30</p></div>
-<div class="card"><div class="match"><b>Man United</b><span class="score">VS</span><b>Tottenham</b></div><p class="small">Ku Cyumweru • 20:00</p></div>
-<h2>🇪🇸 LaLiga</h2>
-<div class="card"><div class="match"><b>Real Madrid</b><span class="score">VS</span><b>Barcelona</b></div><p class="small">Ku wa Gatandatu • 21:00</p></div>
-<div class="card"><div class="match"><b>Atletico Madrid</b><span class="score">VS</span><b>Sevilla</b></div><p class="small">Ku Cyumweru • 18:15</p></div>
-<h2>🇮🇹 Serie A</h2>
-<div class="card"><div class="match"><b>Inter Milan</b><span class="score">VS</span><b>AC Milan</b></div><p class="small">Ku Cyumweru • 20:45</p></div>
-<div class="card"><div class="match"><b>Juventus</b><span class="score">VS</span><b>Napoli</b></div><p class="small">Ku wa Gatandatu • 20:45</p></div>
-<h2>🇩🇪 Bundesliga</h2>
-<div class="card"><div class="match"><b>Bayern Munich</b><span class="score">VS</span><b>Dortmund</b></div><p class="small">Ku wa Gatandatu • 18:30</p></div>
-<div class="card"><div class="match"><b>Leverkusen</b><span class="score">VS</span><b>RB Leipzig</b></div><p class="small">Ku Cyumweru • 17:30</p></div>
-<h2>🇫🇷 Ligue 1</h2>
-<div class="card"><div class="match"><b>PSG</b><span class="score">VS</span><b>Marseille</b></div><p class="small">Ku Cyumweru • 20:45</p></div>
-<div class="card"><div class="match"><b>Monaco</b><span class="score">VS</span><b>Lyon</b></div><p class="small">Ku wa Gatandatu • 21:00</p></div>
-<h2>🏆 Champions League</h2>
-<div class="card"><div class="match"><b>Real Madrid</b><span class="score">VS</span><b>Man City</b></div><p class="small">Ku wa Kabiri • 21:00</p></div>
-<div class="card"><div class="match"><b>Bayern Munich</b><span class="score">VS</span><b>Arsenal</b></div><p class="small">Ku wa Gatatu • 21:00</p></div>
-<h2>🟠 Europa League</h2>
-<div class="card"><div class="match"><b>Man United</b><span class="score">VS</span><b>Roma</b></div><p class="small">Ku wa Kane • 21:00</p></div>
-<div class="card"><div class="match"><b>Tottenham</b><span class="score">VS</span><b>Porto</b></div><p class="small">Ku wa Kane • 18:45</p></div>
-<h2>🇳🇱 Eredivisie</h2>
-<div class="card"><div class="match"><b>Ajax</b><span class="score">VS</span><b>PSV</b></div><p class="small">Ku Cyumweru • 16:45</p></div>
-<h2>🇵🇹 Primeira Liga</h2>
-<div class="card"><div class="match"><b>Benfica</b><span class="score">VS</span><b>Porto</b></div><p class="small">Ku Cyumweru • 21:30</p></div>
-<h2>🇸🇦 Saudi Pro League</h2>
-<div class="card"><div class="match"><b>Al Nassr</b><span class="score">VS</span><b>Al Hilal</b></div><p class="small">Ku wa Gatanu • 20:00</p></div>
-<h2>🇺🇸 MLS</h2>
-<div class="card"><div class="match"><b>Inter Miami</b><span class="score">VS</span><b>LA Galaxy</b></div><p class="small">Ku Cyumweru • 02:30</p></div>
-<h2>🌍 AFCON / Africa</h2>
-<div class="card"><div class="match"><b>Rwanda 🇷🇼</b><span class="score">VS</span><b>Nigeria 🇳🇬</b></div><p class="small">Amavubi • 18:00</p></div>
+<h2>🔴 Live Scores Nyazo</h2>
+<div id="matches"><div class="card">Birimo gufunguka... ⏳</div></div>
 </div>
 <footer>© 2026 SCORE RWANDA 🇷🇼</footer>
+<script>
+async function loadScores(){
+  const box=document.getElementById("matches");
+  const today=new Date().toISOString().split("T")[0];
+  try{
+    const res=await fetch("https://www.thesportsdb.com/api/v1/json/3/eventsday.php?d="+today+"&s=Soccer");
+    const data=await res.json();
+    if(!data.events){box.innerHTML='<div class="card">Nta mikino iboneka uyu munsi 😅</div>';return;}
+    box.innerHTML=data.events.slice(0,50).map(m=>{
+      const score=(m.intHomeScore!==null && m.intAwayScore!==null) ? m.intHomeScore+" - "+m.intAwayScore : "VS";
+      const status=m.strStatus || m.strTime || "";
+      const live=(status && status!=="Not Started" && status!=="Match Finished") ? '<p class="live">● '+status+'</p>' : "";
+      return '<div class="card">'+live+'<div class="match"><b>'+m.strHomeTeam+'</b><span class="score">'+score+'</span><b>'+m.strAwayTeam+'</b></div><p class="small">'+(m.strLeague||"")+' • '+(m.strTime||"")+'</p></div>';
+    }).join("");
+  }catch(e){
+    box.innerHTML='<div class="card">Habaye ikibazo, refresh 🔄</div>';
+  }
+}
+loadScores();
+setInterval(loadScores,60000);
+</script>
 </body>
 </html>

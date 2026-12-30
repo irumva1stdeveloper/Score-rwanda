@@ -1,5 +1,4 @@
-
-
+html
 <!DOCTYPE html>
 <html lang="rw">
 <head>
@@ -38,22 +37,33 @@ footer{text-align:center;color:#9fb0cc;padding:28px}
 </div>
 <footer>© 2026 SCORE RWANDA 🇷🇼</footer>
 <script>
+const leagues=[
+["eng.1","Premier League"],
+["esp.1","LaLiga"],
+["ita.1","Serie A"],
+["ger.1","Bundesliga"],
+["fra.1","Ligue 1"],
+["uefa.champions","Champions League"],
+["uefa.europa","Europa League"]
+];
 async function loadScores(){
   const box=document.getElementById("matches");
-  const today=new Date().toISOString().split("T")[0];
-  try{
-    const res=await fetch("https://www.thesportsdb.com/api/v1/json/3/eventsday.php?d="+today+"&s=Soccer");
-    const data=await res.json();
-    if(!data.events){box.innerHTML='<div class="card">Nta mikino iboneka uyu munsi 😅</div>';return;}
-    box.innerHTML=data.events.slice(0,50).map(m=>{
-      const score=(m.intHomeScore!==null && m.intAwayScore!==null) ? m.intHomeScore+" - "+m.intAwayScore : "VS";
-      const status=m.strStatus || m.strTime || "";
-      const live=(status && status!=="Not Started" && status!=="Match Finished") ? '<p class="live">● '+status+'</p>' : "";
-      return '<div class="card">'+live+'<div class="match"><b>'+m.strHomeTeam+'</b><span class="score">'+score+'</span><b>'+m.strAwayTeam+'</b></div><p class="small">'+(m.strLeague||"")+' • '+(m.strTime||"")+'</p></div>';
-    }).join("");
-  }catch(e){
-    box.innerHTML='<div class="card">Habaye ikibazo, refresh 🔄</div>';
+  let html="";
+  for(const [code,name] of leagues){
+    try{
+      const res=await fetch("https://site.api.espn.com/apis/site/v2/sports/soccer/"+code+"/scoreboard");
+      const data=await res.json();
+      for(const e of (data.events||[])){
+        const c=e.competitions[0];
+        const home=c.competitors.find(t=>t.homeAway==="home");
+        const away=c.competitors.find(t=>t.homeAway==="away");
+        const status=e.status.type.shortDetail||"";
+        const live=e.status.type.state==="in" ? '<p class="live">● LIVE '+status+'</p>' : "";
+        html+='<div class="card">'+live+'<div class="match"><b>'+home.team.displayName+'</b><span class="score">'+home.score+' - '+away.score+'</span><b>'+away.team.displayName+'</b></div><p class="small">'+name+' • '+status+'</p></div>';
+      }
+    }catch(err){}
   }
+  box.innerHTML=html||'<div class="card">Nta mikino iboneka uyu munsi 😅</div>';
 }
 loadScores();
 setInterval(loadScores,60000);

@@ -1,13 +1,66 @@
-html
+
 <!DOCTYPE html>
-<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="rw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SCORE RWANDA</title>
-<style>body{font-family:Arial;background:#0b1220;color:white;margin:0}header{background:#111c33;padding:20px;text-align:center}h1{color:#00e676;margin:0}nav{display:flex;gap:10px;justify-content:center;padding:12px;background:#16233f}nav a{color:white;text-decoration:none;padding:8px 14px;border-radius:20px;background:#22345c}nav a.active{background:#00e676;color:black;font-weight:bold}.box{background:#16233f;margin:12px;padding:16px;border-radius:12px;font-size:18px}.score{color:#00e676;font-weight:bold}small{color:#aaa}p{text-align:center;color:#aaa}</style></head>
-<body><header><h1>⚽ SCORE RWANDA</h1><p>Live Scores & Results</p></header>
-<nav><a class="active" href="index.html">Live</a><a href="fixtures.html">Fixtures</a><a href="table.html">Table</a></nav>
-<div class="box"><small>RWANDA PREMIER LEAGUE • FT</small><br><b>Amagaju <span class="score">1 - 4</span> Rayon Sports</b></div>
-<div class="box"><small>RWANDA PREMIER LEAGUE • FT</small><br><b>Mukura <span class="score">1 - 2</span> APR FC</b></div>
-<div class="box"><small>RWANDA PREMIER LEAGUE • FT</small><br><b>Musanze FC <span class="score">1 - 1</span> Bugesera FC</b></div>
-<div class="box"><small>PREMIER LEAGUE • FT</small><br><b>Hull City <span class="score">0 - 5</span> Leeds United</b></div>
-<div class="box"><small>PREMIER LEAGUE • FT</small><br><b>Tottenham <span class="score">1 - 1</span> Brighton</b></div>
-<p>© 2026 SCORE RWANDA<br>By The Infinity 1st</p></body></html>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#0b1220;color:#fff}
+header{background:#07101f;padding:18px;text-align:center}
+header span{color:#00c853}
+nav{display:flex;justify-content:center;gap:10px;padding:12px;background:#101a2e;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;background:#1b2a47;padding:9px 16px;border-radius:20px}
+nav a.active{background:#00c853;color:#000;font-weight:bold}
+.container{max-width:800px;margin:auto;padding:16px}
+h2{margin:22px 0 12px}
+.card{background:#16233d;border-radius:14px;padding:16px;margin-bottom:12px}
+.live{color:#ff3b30;font-weight:bold}
+.match{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.score{font-size:24px;font-weight:bold;color:#00c853}
+.small{color:#9fb0cc;font-size:13px;margin-top:8px}
+table{width:100%;border-collapse:collapse;background:#16233d}
+th,td{padding:12px;text-align:left}
+th{background:#00c853;color:#000}
+.btn{display:block;text-align:center;background:#00c853;color:#000;font-weight:bold;padding:14px;border-radius:12px;text-decoration:none;margin-top:14px}
+footer{text-align:center;color:#9fb0cc;padding:28px}
+</style>
+</head>
+<body>
+<header><h1>SCORE <span>RWANDA</span> 🇷🇼</h1></header>
+<nav>
+<a class="active" href="index.html">Home</a>
+<a href="fixtures.html">Fixtures</a>
+<a href="table.html">Table</a>
+<a href="music.html">Indirimbo 🎵</a>
+</nav>
+<div class="container">
+<h2>🔴 Live Now</h2>
+<div class="card">
+<div class="live">● LIVE 67'</div>
+<div class="match"><b>APR FC</b><span class="score">2 - 1</span><b>Rayon Sports</b></div>
+<p class="small">Rwanda Premier League • Amahoro Stadium</p>
+</div>
+<div class="card">
+<div class="live">● LIVE 34'</div>
+<div class="match"><b>Police FC</b><span class="score">0 - 0</span><b>Kiyovu Sports</b></div>
+<p class="small">Rwanda Premier League • Kigali Pele Stadium</p>
+</div>
+<h2>📅 Upcoming Fixtures</h2>
+<div class="card">
+<div class="match"><b>Mukura VS</b><span>VS</span><b>Gasogi United</b></div>
+<p class="small">Ejo • 15:00 • Huye Stadium</p>
+</div>
+<h2>🏆 Table</h2>
+<table>
+<tr><th>#</th><th>Team</th><th>P</th><th>Pts</th></tr>
+<tr><td>1</td><td>APR FC</td><td>15</td><td><b>35</b></td></tr>
+<tr><td>2</td><td>Rayon Sports</td><td>15</td><td><b>33</b></td></tr>
+<tr><td>3</td><td>Police FC</td><td>15</td><td><b>28</b></td></tr>
+</table>
+<a class="btn" href="table.html">Reba Table Yose</a>
+</div>
+<footer>© 2026 SCORE RWANDA 🇷🇼</footer>
+</body>
+</html>

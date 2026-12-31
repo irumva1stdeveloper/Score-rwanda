@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fixtures | SCORE RWANDA</title>
+<title>Fixtures - SCORE RWANDA</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
 body{background:#0b1220;color:#fff}
@@ -14,11 +14,12 @@ nav{display:flex;justify-content:center;gap:10px;padding:12px;background:#101a2e
 nav a{color:#fff;text-decoration:none;background:#1b2a47;padding:9px 16px;border-radius:20px}
 nav a.active{background:#00c853;color:#000;font-weight:bold}
 .container{max-width:800px;margin:auto;padding:16px}
-h2{margin:22px 0 12px}
+h2{margin:24px 0 12px}
 .card{background:#16233d;border-radius:14px;padding:16px;margin-bottom:12px}
-.match{display:flex;justify-content:space-between;align-items:center}
-.time{color:#00c853;font-weight:bold}
-.small{color:#9fb0cc;font-size:13px;margin-top:8px}
+.match{display:flex;justify-content:space-between;align-items:center;text-align:center;gap:10px}
+.match b{flex:1}
+.vs{color:#00c853;font-weight:bold;min-width:70px}
+.small{color:#9fb0cc;font-size:13px;margin-top:8px;text-align:center}
 footer{text-align:center;color:#9fb0cc;padding:28px}
 </style>
 </head>
@@ -28,32 +29,53 @@ footer{text-align:center;color:#9fb0cc;padding:28px}
 <a href="index.html">Home</a>
 <a class="active" href="fixtures.html">Fixtures</a>
 <a href="table.html">Table</a>
-<a href="music.html">Indirimbo 🎵</a>
 </nav>
 <div class="container">
-<h2>📅 Ejo</h2>
-<div class="card">
-<div class="match"><b>Mukura VS</b><span class="time">15:00</span><b>Gasogi United</b></div>
-<p class="small">Rwanda Premier League • Huye Stadium</p>
-</div>
-<div class="card">
-<div class="match"><b>AS Kigali</b><span class="time">18:00</span><b>Musanze FC</b></div>
-<p class="small">Rwanda Premier League • Kigali Pele Stadium</p>
-</div>
-<h2>📅 Weekend</h2>
-<div class="card">
-<div class="match"><b>APR FC</b><span class="time">15:00</span><b>Police FC</b></div>
-<p class="small">Ku wa Gatandatu • Amahoro Stadium</p>
-</div>
-<div class="card">
-<div class="match"><b>Rayon Sports</b><span class="time">15:00</span><b>Kiyovu Sports</b></div>
-<p class="small">Ku Cyumweru • Amahoro Stadium</p>
-</div>
-<div class="card">
-<div class="match"><b>Etincelles</b><span class="time">15:00</span><b>Marines FC</b></div>
-<p class="small">Ku Cyumweru • Umuganda Stadium</p>
-</div>
+<h2>📅 Fixtures Nyazo</h2>
+<div id="matches"><div class="card">Birimo gufunguka... ⏳</div></div>
 </div>
 <footer>© 2026 SCORE RWANDA 🇷🇼</footer>
+<script>
+const leagues=[
+["eng.1","🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier League"],
+["esp.1","🇪🇸 LaLiga"],
+["ita.1","🇮🇹 Serie A"],
+["ger.1","🇩🇪 Bundesliga"],
+["fra.1","🇫🇷 Ligue 1"],
+["uefa.champions","🏆 Champions League"],
+["uefa.europa","🟠 Europa League"]
+];
+function fmt(d){
+  return d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0");
+}
+async function loadFixtures(){
+  const box=document.getElementById("matches");
+  let html="";
+  for(let i=0;i<7;i++){
+    const d=new Date();
+    d.setDate(d.getDate()+i);
+    const date=fmt(d);
+    const label=d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
+    let dayHtml="";
+    for(const [code,name] of leagues){
+      try{
+        const res=await fetch("https://site.api.espn.com/apis/site/v2/sports/soccer/"+code+"/scoreboard?dates="+date);
+        const data=await res.json();
+        for(const e of (data.events||[])){
+          if(e.status.type.state!=="pre") continue;
+          const c=e.competitions[0];
+          const home=c.competitors.find(t=>t.homeAway==="home");
+          const away=c.competitors.find(t=>t.homeAway==="away");
+          const time=new Date(e.date).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});
+          dayHtml+='<div class="card"><div class="match"><b>'+home.team.displayName+'</b><span class="vs">'+time+'</span><b>'+away.team.displayName+'</b></div><p class="small">'+name+'</p></div>';
+        }
+      }catch(err){}
+    }
+    if(dayHtml) html+="<h2>"+label+"</h2>"+dayHtml;
+  }
+  box.innerHTML=html||'<div class="card">Nta fixtures ziboneka 😅</div>';
+}
+loadFixtures();
+</script>
 </body>
 </html>

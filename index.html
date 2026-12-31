@@ -193,7 +193,7 @@ setInterval(loadScores,60000);
 
                   
 </script> <script defer src="/_vercel/insights/script.js"></script>
-
+<div style="text-align:center;padding:20px;color:#00c853;font-weight:bold">👀 Visitors: <span id="visitors">...</span></div><script>fetch('https://api.counterapi.dev/v1/score-rwanda-irumva/visits/up').then(r=>r.json()).then(d=>document.getElementById('visitors').innerText=d.count).catch(()=>document.getElementById('visitors').innerText='-')</script>
 
 </body>
 </html>

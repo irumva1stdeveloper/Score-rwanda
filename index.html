@@ -15,9 +15,12 @@ nav a{color:#fff;text-decoration:none;background:#1b2a47;padding:9px 16px;border
 nav a.active{background:#00c853;color:#000;font-weight:bold}
 .container{max-width:800px;margin:auto;padding:16px}
 h2{margin:24px 0 12px}
+input{width:100%;padding:14px;border-radius:12px;border:0;background:#16233d;color:#fff;font-size:16px;margin-bottom:10px}
+button{width:100%;padding:14px;border-radius:12px;border:0;background:#00c853;color:#000;font-size:16px;font-weight:bold;margin-bottom:8px}
 .card{background:#16233d;border-radius:14px;padding:16px;margin-bottom:12px}
 .match{display:flex;justify-content:space-between;align-items:center;text-align:center;gap:10px}
-.match b{flex:1}
+.team{flex:1}
+.team img{width:44px;height:44px;object-fit:contain;display:block;margin:0 auto 6px}
 .score{color:#00c853;font-size:20px;font-weight:bold;min-width:70px}
 .live{color:#ff3b30;font-weight:bold;font-size:13px;margin-bottom:10px}
 .small{color:#9fb0cc;font-size:13px;margin-top:8px;text-align:center}
@@ -32,6 +35,8 @@ footer{text-align:center;color:#9fb0cc;padding:28px}
 <a href="table.html">Table</a>
 </nav>
 <div class="container">
+<input id="search" placeholder="🔍 Shakisha ikipe... Arsenal" oninput="filterMatches()">
+<button onclick="enableNotifications()">🔔 Fungura Notifications</button>
 <h2>🔴 Live Scores Nyazo</h2>
 <div id="matches"><div class="card">Birimo gufunguka... ⏳</div></div>
 </div>
@@ -46,6 +51,27 @@ const leagues=[
 ["uefa.champions","Champions League"],
 ["uefa.europa","Europa League"]
 ];
+let oldScores={};
+function filterMatches(){
+  const q=document.getElementById("search").value.toLowerCase();
+  document.querySelectorAll(".card[data-team]").forEach(c=>{
+    c.style.display=c.dataset.team.includes(q)?"block":"none";
+  });
+}
+async function enableNotifications(){
+  if(!("Notification" in window)){alert("Notifications ntizikora kuri iyi browser 😅");return;}
+  const p=await Notification.requestPermission();
+  if(p==="granted"){
+    new Notification("SCORE RWANDA 🇷🇼",{body:"Notifications zifunguye ✅⚽"});
+  }else{
+    alert("Wanze notifications 😅");
+  }
+}
+function notifyGoal(text){
+  if("Notification" in window&&Notification.permission==="granted"){
+    new Notification("⚽ GOAL! SCORE RWANDA",{body:text});
+  }
+}
 async function loadScores(){
   const box=document.getElementById("matches");
   let html="";
@@ -53,17 +79,30 @@ async function loadScores(){
     try{
       const res=await fetch("https://site.api.espn.com/apis/site/v2/sports/soccer/"+code+"/scoreboard");
       const data=await res.json();
-      for(const e of (data.events||[])){
+      if(!data.events||!data.events.length) continue;
+      html+="<h2>"+name+"</h2>";
+      for(const e of data.events){
         const c=e.competitions[0];
         const home=c.competitors.find(t=>t.homeAway==="home");
         const away=c.competitors.find(t=>t.homeAway==="away");
         const status=e.status.type.shortDetail||"";
-        const live=e.status.type.state==="in" ? '<p class="live">● LIVE '+status+'</p>' : "";
-        html+='<div class="card">'+live+'<div class="match"><b>'+home.team.displayName+'</b><span class="score">'+home.score+' - '+away.score+'</span><b>'+away.team.displayName+'</b></div><p class="small">'+name+' • '+status+'</p></div>';
+        const live=e.status.type.state==="in"?'<p class="live">● LIVE '+status+'</p>':"";
+        const teams=(home.team.displayName+" "+away.team.displayName).toLowerCase();
+        const score=home.score+"-"+away.score;
+        if(oldScores[e.id]&&oldScores[e.id]!==score){
+          notifyGoal(home.team.displayName+" "+home.score+" - "+away.score+" "+away.team.displayName);
+        }
+        oldScores[e.id]=score;
+        html+='<div class="card" data-team="'+teams+'">'+live+'<div class="match">'
+        +'<div class="team"><img src="'+(home.team.logo||"")+'"><b>'+home.team.displayName+'</b></div>'
+        +'<span class="score">'+home.score+' - '+away.score+'</span>'
+        +'<div class="team"><img src="'+(away.team.logo||"")+'"><b>'+away.team.displayName+'</b></div>'
+        +'</div><p class="small">'+status+'</p></div>';
       }
     }catch(err){}
   }
   box.innerHTML=html||'<div class="card">Nta mikino iboneka uyu munsi 😅</div>';
+  filterMatches();
 }
 loadScores();
 setInterval(loadScores,60000);
